@@ -12,6 +12,16 @@ distintas según quién lo abra:
 | Alguien sin la app | Cae en `404.html` y ve el botón de descarga |
 | Un navegador de escritorio | Igual: página de descarga |
 
+## Recuperar contraseña: `/reset`
+
+El correo de «Restablece tu contraseña» enlaza a
+`https://link.etery.app/reset#token_hash=…&type=recovery`. La app tiene un App
+Link para esa ruta exacta y canjea el token con `verifyOtp` (dura la hora que
+promete el correo). Si se abre sin la app — en el ordenador, por ejemplo —
+`404.html` lo dice y ofrece «Abrir en Etery» con el esquema propio
+(`etery://reset-password#…`). El token va en el fragmento: no llega nunca a
+este servidor.
+
 ## Qué hay aquí
 
 | Fichero | Para qué |

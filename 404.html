@@ -73,6 +73,30 @@
     b.href = 'etery://l/' + slug;
     b.hidden = false;
   }
+
+  // Recuperar contraseña: link.etery.app/reset#token_hash=...&type=recovery
+  // Si la app esta instalada, Android la abre directamente y esto no se carga.
+  // Aqui llega quien lo abre en el ordenador, o en un movil sin la app (o sin
+  // el dominio verificado todavia). El token va en el fragmento (#): nunca
+  // viaja a este servidor, y esta pagina no lo usa — solo lo pasa a la app.
+  if (/^\/reset\/?$/.test(location.pathname)) {
+    var q = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var token = q.get('token_hash') || '';
+    document.title = 'Etery · Nueva contraseña';
+    document.getElementById('mensaje').textContent =
+      'Abre este enlace en el móvil donde tienes Etery. Si ya estás en él, ' +
+      'toca «Abrir en Etery» para crear tu nueva contraseña.';
+    if (q.get('type') === 'recovery' && /^(pkce_)?[A-Za-z0-9]{20,128}$/.test(token)) {
+      var r = document.getElementById('abrirApp');
+      r.href = 'etery://reset-password#token_hash=' + token + '&type=recovery';
+      r.textContent = 'Abrir en Etery';
+      r.className = 'btn primario';
+      r.hidden = false;
+      var tienda = document.querySelector('a[href*="play.google.com"]');
+      tienda.className = 'btn secundario';
+      tienda.parentNode.insertBefore(r, tienda);
+    }
+  }
 </script>
 </body>
 </html>
