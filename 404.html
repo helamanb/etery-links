@@ -37,6 +37,7 @@
   .secundario { border: 1px solid rgba(0,240,255,.35); color: #00f0ff; }
   .pie { font-size: 12px; color: #6f6890; margin-top: 26px; }
   .pie a { color: #6f6890; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -88,7 +89,10 @@
       'toca «Abrir en Etery» para crear tu nueva contraseña.';
     if (q.get('type') === 'recovery' && /^(pkce_)?[A-Za-z0-9]{20,128}$/.test(token)) {
       var r = document.getElementById('abrirApp');
-      r.href = 'etery://reset-password#token_hash=' + token + '&type=recovery';
+      // `intent://` con el paquete: solo Etery puede recibirlo. Con el esquema
+      // propio (etery://) otra app podia registrarlo y quedarse el token.
+      r.href = 'intent://link.etery.app/reset?token_hash=' + token +
+        '&type=recovery#Intent;scheme=https;package=com.aetherborea.eter;end';
       r.textContent = 'Abrir en Etery';
       r.className = 'btn primario';
       r.hidden = false;
